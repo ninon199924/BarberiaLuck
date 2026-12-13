@@ -1,3 +1,4 @@
+
 require("dotenv").config();
 
 const express = require("express");
@@ -10,29 +11,30 @@ const profesionalesRoutes = require("./routes/profesionalesRoutes");
 
 const app = express();
 
-const cors = require('cors');
-
 app.use(cors({
-  origin: ['https://barberia-luck.vercel.app', 'http://localhost:5173'],
-  credentials: true
+    origin: [
+        "https://barberia-luck.vercel.app",
+        "http://localhost:5173"
+    ],
+    credentials: true
 }));
 
-// Middlewares
-app.use(cors());
 app.use(express.json());
 
-// Rutas
+// Routes
 app.use("/usuarios", usuariosRoutes);
 app.use("/turnos", turnosRoutes);
 app.use("/servicios", serviciosRoutes);
 app.use("/profesionales", profesionalesRoutes);
 
-// Ruta de prueba
+// Test route
 app.get("/saludo", (req, res) => {
     res.send("Servidor de Barbería Luck funcionando");
 });
 
-// Iniciar servidor
-app.listen(3000, () => {
-    console.log("Servidor de Barbería Luck iniciado en https://barberialuck.onrender.com");
+// Start server
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+    console.log(`Servidor iniciado en puerto ${PORT}`);
 });
