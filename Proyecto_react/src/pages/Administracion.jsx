@@ -22,7 +22,7 @@ function Administracion({ turnos = [], setTurnos }) {
         try {
 
             const respuesta = await fetch(
-                `${API_URL}/turnos/turnos/admin`,
+                `${API_URL}/turnos/admin`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
