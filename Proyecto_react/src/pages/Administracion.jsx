@@ -19,7 +19,7 @@ function Administracion({ turnos = [], setTurnos }) {
         try {
 
             const respuesta = await fetch(
-                "http://localhost:3000/turnos/admin",
+                `${API_URL}/turnos//turnos/admin `,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -61,7 +61,7 @@ function Administracion({ turnos = [], setTurnos }) {
         try {
 
             const respuesta = await fetch(
-                `http://localhost:3000/turnos/admin/${idTurno}/confirmar`,
+                `${API_URL}/turnos/admin/${idTurno}/confirmar`,
                 {
                     method: "PUT",
                     headers: {
@@ -105,7 +105,7 @@ function Administracion({ turnos = [], setTurnos }) {
         try {
 
             const respuesta = await fetch(
-                `http://localhost:3000/turnos/admin/${idTurno}/cancelar`,
+                `${API_URL}/turnos/admin/${idTurno}/cancelar`,
                 {
                     method: "PUT",
                     headers: {

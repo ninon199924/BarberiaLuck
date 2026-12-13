@@ -18,7 +18,7 @@ export default function MisTurnos() {
 
             try {
                 const respuesta = await fetch(
-                    "http://localhost:3000/turnos/mis-turnos",
+                    `${API_URL}/turnos/mis-turnos`,
                     {
                         headers: {
                             Authorization: `Bearer ${token}`,
@@ -63,7 +63,7 @@ export default function MisTurnos() {
 
         try {
             const respuesta = await fetch(
-                `http://localhost:3000/turnos/${idTurno}/cancelar`,
+                `${API_URL}/turnos/${idTurno}/cancelar`,
                 {
                     method: "PUT",
                     headers: {

@@ -32,7 +32,7 @@ function Recuperar_password() {
     try {
 
       const respuesta = await fetch(
-        "http://localhost:3000/usuarios/recuperar",
+        `${API_URL}/usuarios/recuperar`,
         {
           method: "POST",
           headers: {
@@ -97,7 +97,7 @@ function Recuperar_password() {
     try {
 
       const respuesta = await fetch(
-        "http://localhost:3000/usuarios/restablecer-password",
+        `${API_URL}/usuarios/restablecer-password`,
         {
           method: "POST",
           headers: {

@@ -56,7 +56,7 @@ function Registro() {
     try {
 
       const respuesta = await fetch(
-        `http://localhost:3000/usuarios/verificar-email/${encodeURIComponent(formulario.email)}`
+        `${API_URL}/usuarios/verificar-email/${encodeURIComponent(formulario.email)}`
       );
 
       const datos = await respuesta.json();
@@ -124,7 +124,7 @@ function Registro() {
     try {
 
       const respuesta = await fetch(
-        "http://localhost:3000/usuarios",
+        `${API_URL}/usuarios`,
         {
           method: "POST",
           headers: {
