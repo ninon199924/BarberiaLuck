@@ -106,8 +106,10 @@
 import { useEffect, useState } from "react";
 import "./Reservar_turno.css";
 
-export default function Reservar_turno() {
+const API_URL =
+  import.meta.env.VITE_API_URL || "https://barberialuck.onrender.com";
 
+export default function Reservar_turno() {
   const [reserva, setReserva] = useState({
     servicio: "",
     profesional: "",
@@ -124,17 +126,13 @@ export default function Reservar_turno() {
   const [cargandoProfesionales, setCargandoProfesionales] = useState(true);
   const [horariosOcupados, setHorariosOcupados] = useState([]);
 
-
   useEffect(() => {
-
     const cargarDatos = async () => {
-
       try {
-
         const [respuestaServicios, respuestaProfesionales] =
           await Promise.all([
-            fetch("http://localhost:3000/servicios"),
-            fetch("http://localhost:3000/profesionales")
+            fetch(`${API_URL}/servicios`),
+            fetch(`${API_URL}/profesionales`),
           ]);
 
         if (!respuestaServicios.ok) {
@@ -150,26 +148,17 @@ export default function Reservar_turno() {
 
         setServicios(datosServicios);
         setProfesionales(datosProfesionales);
-
       } catch (error) {
-
         console.error("Error al cargar datos:", error);
-
         setError("No se pudieron cargar los datos.");
-
       } finally {
-
         setCargandoServicios(false);
         setCargandoProfesionales(false);
-
       }
     };
 
     cargarDatos();
-
   }, []);
-
-
 
   const actualizarCampo = (campo, valor) => {
     setReserva((prev) => ({
@@ -186,54 +175,41 @@ export default function Reservar_turno() {
 
     try {
       const respuesta = await fetch(
-        `http://localhost:3000/turnos/disponibilidad?fecha=${reserva.fecha}&id_profesional=${reserva.profesional}`
+        `${API_URL}/turnos/disponibilidad?fecha=${reserva.fecha}&id_profesional=${reserva.profesional}`
       );
 
       if (!respuesta.ok) {
-        throw new Error(
-          "No se pudo consultar la disponibilidad."
-        );
+        throw new Error("No se pudo consultar la disponibilidad.");
       }
 
       const datos = await respuesta.json();
 
-      const horarios = datos.map((turno) =>
-        turno.hora.substring(0, 5)
-      );
+      const horarios = datos.map((turno) => turno.hora.substring(0, 5));
 
       setHorariosOcupados(horarios);
 
-      // Si el horario seleccionado quedó ocupado,
-      // lo limpiamos.
       if (horarios.includes(reserva.horario)) {
         setReserva((prev) => ({
           ...prev,
-          horario: ""
+          horario: "",
         }));
       }
-
     } catch (error) {
-      console.error(
-        "Error al consultar disponibilidad:",
-        error
-      );
-
+      console.error("Error al consultar disponibilidad:", error);
       setHorariosOcupados([]);
     }
   };
 
   useEffect(() => {
     cargarHorariosOcupados();
-}, [reserva.fecha, reserva.profesional]);
+  }, [reserva.fecha, reserva.profesional]);
 
   const confirmarReserva = async (e) => {
-
     e.preventDefault();
 
     setMensaje("");
     setError("");
 
-    // Validar campos
     if (
       !reserva.servicio ||
       !reserva.profesional ||
@@ -244,7 +220,6 @@ export default function Reservar_turno() {
       return;
     }
 
-    // Obtener token del usuario
     const token = localStorage.getItem("token");
 
     if (!token) {
@@ -252,32 +227,25 @@ export default function Reservar_turno() {
       return;
     }
 
-    // Convertir los valores seleccionados a IDs
     const idServicio = Number(reserva.servicio);
     const idProfesional = Number(reserva.profesional);
 
     setCargando(true);
 
     try {
-
-      const respuesta = await fetch(
-        "http://localhost:3000/turnos",
-        {
-          method: "POST",
-
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${token}`,
-          },
-
-          body: JSON.stringify({
-            id_profesional: idProfesional,
-            id_servicio: idServicio,
-            fecha: reserva.fecha,
-            hora: reserva.horario,
-          }),
-        }
-      );
+      const respuesta = await fetch(`${API_URL}/turnos`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          id_profesional: idProfesional,
+          id_servicio: idServicio,
+          fecha: reserva.fecha,
+          hora: reserva.horario,
+        }),
+      });
 
       const datos = await respuesta.json();
 
@@ -291,24 +259,17 @@ export default function Reservar_turno() {
         `¡Turno reservado correctamente! Número de turno: ${datos.id_turno}`
       );
 
-      // Limpiar formulario
       setReserva({
         servicio: "",
         profesional: "",
         fecha: "",
         horario: "",
       });
-
     } catch (error) {
-
       console.error("Error al reservar:", error);
-
       setError(error.message);
-
     } finally {
-
       setCargando(false);
-
     }
   };
 
@@ -321,31 +282,25 @@ export default function Reservar_turno() {
     "14:00",
     "15:00",
     "15:30",
-    "16:00"
+    "16:00",
   ];
-
 
   return (
     <div className="reserva-container">
-
       <h1>Reservar turno</h1>
 
       <form onSubmit={confirmarReserva}>
-
         <label>Servicio</label>
 
         <select
           value={reserva.servicio}
-          onChange={(e) =>
-            actualizarCampo("servicio", e.target.value)
-          }
+          onChange={(e) => actualizarCampo("servicio", e.target.value)}
           disabled={cargandoServicios}
         >
           <option value="">
             {cargandoServicios
               ? "Cargando servicios..."
-              : "Seleccione un servicio..."
-            }
+              : "Seleccione un servicio..."}
           </option>
 
           {servicios.map((servicio) => (
@@ -358,21 +313,17 @@ export default function Reservar_turno() {
           ))}
         </select>
 
-
         <label>Profesional</label>
 
         <select
           value={reserva.profesional}
-          onChange={(e) =>
-            actualizarCampo("profesional", e.target.value)
-          }
+          onChange={(e) => actualizarCampo("profesional", e.target.value)}
           disabled={cargandoProfesionales}
         >
           <option value="">
             {cargandoProfesionales
               ? "Cargando profesionales..."
-              : "Seleccione un profesional..."
-            }
+              : "Seleccione un profesional..."}
           </option>
 
           {profesionales.map((profesional) => (
@@ -385,79 +336,46 @@ export default function Reservar_turno() {
           ))}
         </select>
 
-
         <label>Fecha</label>
 
         <input
           type="date"
           value={reserva.fecha}
-          onChange={(e) =>
-            actualizarCampo("fecha", e.target.value)
-          }
+          onChange={(e) => actualizarCampo("fecha", e.target.value)}
         />
-
 
         <label>Horario</label>
 
         <select
           value={reserva.horario}
-          onChange={(e) =>
-            actualizarCampo("horario", e.target.value)
-          }
+          onChange={(e) => actualizarCampo("horario", e.target.value)}
           disabled={!reserva.fecha || !reserva.profesional}
         >
           <option value="">
             {!reserva.fecha || !reserva.profesional
               ? "Seleccione profesional y fecha"
-              : "Seleccione un horario"
-            }
+              : "Seleccione un horario"}
           </option>
 
           {horarios.map((hora) => {
-
             const ocupado = horariosOcupados.includes(hora);
 
             return (
-              <option
-                key={hora}
-                value={hora}
-                disabled={ocupado}
-              >
+              <option key={hora} value={hora} disabled={ocupado}>
                 {hora} {ocupado ? "— Ocupado" : ""}
               </option>
             );
-
           })}
-
         </select>
 
-        <button
-          type="submit"
-          disabled={cargando}
-        >
-
-          {cargando
-            ? "Reservando..."
-            : "Confirmar reserva"}
-
+        <button type="submit" disabled={cargando}>
+          {cargando ? "Reservando..." : "Confirmar reserva"}
         </button>
 
+        {mensaje && <p className="mensaje-exito">{mensaje}</p>}
 
-        {mensaje && (
-          <p className="mensaje-exito">
-            {mensaje}
-          </p>
-        )}
-
-
-        {error && (
-          <p className="mensaje-error">
-            {error}
-          </p>
-        )}
-
+        {error && <p className="mensaje-error">{error}</p>}
       </form>
-
     </div>
   );
 }
