@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import "./MisTurnos.css";
 
+const API_URL =
+  import.meta.env.VITE_API_URL || "https://barberialuck.onrender.com";
+
 export default function MisTurnos() {
     const [turnos, setTurnos] = useState([]);
     const [cargando, setCargando] = useState(true);
