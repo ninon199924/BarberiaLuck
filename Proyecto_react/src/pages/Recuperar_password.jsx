@@ -150,28 +150,6 @@ function Recuperar_password() {
   return (
     <div>
 
-      <nav className="navbar">
-
-        <Link to="/">Inicio</Link>
-
-        <Link to="/Registro">
-          Registrarse
-        </Link>
-
-        <Link to="/login">
-          Iniciar sesión
-        </Link>
-
-        <Link to="/Contacto">
-          Contacto
-        </Link>
-
-        <Link to="/Reservar_turno">
-          Reservar turno
-        </Link>
-
-      </nav>
-
 
       <div className="formRegistro">
 
