@@ -3,7 +3,7 @@ import "./Administracion.css";
 
 const API_URL =
   import.meta.env.VITE_API_URL || "https://barberialuck.onrender.com";
-  
+
 function Administracion({ turnos = [], setTurnos }) {
 
     const [cargando, setCargando] = useState(true);
@@ -22,7 +22,7 @@ function Administracion({ turnos = [], setTurnos }) {
         try {
 
             const respuesta = await fetch(
-                `${API_URL}/turnos//turnos/admin `,
+                `${API_URL}/turnos/turnos/admin`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
