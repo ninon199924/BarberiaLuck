@@ -11,6 +11,14 @@ const profesionalesRoutes = require("./routes/profesionalesRoutes");
 
 const app = express();
 
+app.get("/", (req, res) => {
+    res.json({
+        ok: true,
+        servicio: "API Barbería Luck",
+        rutas: ["/saludo", "/usuarios", "/turnos", "/servicios", "/profesionales"]
+    });
+});
+
 app.use(cors({
     origin: [
         "https://barberia-luck.vercel.app",
