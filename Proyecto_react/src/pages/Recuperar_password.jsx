@@ -2,6 +2,9 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import "../App.css";
 
+const API_URL =
+  import.meta.env.VITE_API_URL || "https://barberialuck.onrender.com";
+
 function Recuperar_password() {
 
   const [email, setEmail] = useState("");

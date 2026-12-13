@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import "./Administracion.css";
 
+const API_URL =
+  import.meta.env.VITE_API_URL || "https://barberialuck.onrender.com";
+  
 function Administracion({ turnos = [], setTurnos }) {
 
     const [cargando, setCargando] = useState(true);

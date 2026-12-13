@@ -2,6 +2,9 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./Registro.css";
 
+const API_URL =
+  import.meta.env.VITE_API_URL || "https://barberialuck.onrender.com";
+
 const validarEmail = (email) => {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 };
