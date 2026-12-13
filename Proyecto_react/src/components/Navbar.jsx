@@ -29,10 +29,6 @@ function Navbar() {
                     Registro
                 </Link>
 
-                <Link to="/Administracion">
-                    Administración
-                </Link>
-
             </div>
 
             <div className="usuario">
